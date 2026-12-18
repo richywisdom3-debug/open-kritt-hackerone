@@ -5,6 +5,7 @@ does not create workflow or post-script rows; the normal backend save routes own
 that final persistence step.
 """
 
+import logging
 import os
 import re
 import tempfile
@@ -21,6 +22,24 @@ from .provider_credentials import provider_environment
 from .runtime_config import runtime_int
 from .schema import EXTRACTOR_HELPER_FIELD
 from .workspace import codex_home_for_job, grok_home_for_job, provider_account_lease
+
+LOGGER = logging.getLogger(__name__)
+
+GENERATION_OUTPUT_LOG_LIMIT = 1500
+
+
+def _generation_output_excerpt(error: HarnessError) -> str:
+    """Return a redacted, size-bounded stdout/stderr excerpt for diagnosis."""
+
+    output = getattr(error, "output", None)
+    parts = []
+    for label, value in (("stdout", getattr(output, "stdout", "")), ("stderr", getattr(output, "stderr", ""))):
+        text = (value or "").strip()
+        if not text:
+            continue
+        parts.append(f"{label}[-{GENERATION_OUTPUT_LOG_LIMIT}:]={text[-GENERATION_OUTPUT_LOG_LIMIT:]!r}")
+    return " ".join(parts) or f"message={getattr(error, 'public_message', '')!r}"
+
 
 BUILTIN_KEYS = (
     "repo_full",
@@ -848,6 +867,17 @@ class GenerationRunner:
                 if failure_counts["regular"] > retry_count:
                     break
             except HarnessError as exc:
+                LOGGER.warning(
+                    "generation harness failure attempt=%s/%s kind=%s code=%s harness=%s model=%s workdir=%s %s",
+                    attempt,
+                    attempts,
+                    request["kind"],
+                    exc.code,
+                    request["harness"],
+                    request["model"],
+                    self._work_dir(),
+                    _generation_output_excerpt(exc),
+                )
                 exc.attempts = attempt
                 last_error = exc
                 failure_kind = "cyber_safety_blocked" if exc.code == "cyber_safety_blocked" else "regular"

@@ -4,6 +4,12 @@ const SAFE_MODEL_NOTE_URLS = new Set(['https://chatgpt.com/cyber']);
 
 const CLAUDE_CODE_MODELS = [
   {
+    id: 'deepseek-v4.1-flash',
+    label: 'DeepSeek V4.1 Flash (FreePi)',
+    thinkingEfforts: [],
+    isDefault: false,
+  },
+  {
     id: 'claude-fable-5',
     label: 'Fable 5',
     note: 'Cyber requests may route to Opus 4.8.',

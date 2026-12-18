@@ -1,0 +1,377 @@
+﻿[
+    {
+        "id":  "1",
+        "repoFull":  "cosmos/cosmos-sdk",
+        "repoKind":  "remote",
+        "repoDisplay":  "cosmos/cosmos-sdk",
+        "commitSha":  "31ae878d6f154ad2e49f28360473d05676278c09",
+        "commitShort":  "31ae878",
+        "repoScope":  "baseapp, types, store, x/auth, x/bank, x/staking, x/slashing, x/evidence, x/distribution, x/mint",
+        "dependencies":  [
+
+                         ],
+        "configuration":  {
+                              "max_files":  8000,
+                              "include_tests":  false,
+                              "agent_skill_ids":  [
+
+                                                  ],
+                              "post_script_ids":  [
+                                                      "6"
+                                                  ],
+                              "post_processing_thinking_effort":  "default"
+                          },
+        "model":  "deepseek-v4.1-flash",
+        "modelProvider":  "claude",
+        "harness":  "claude-code",
+        "thinkingEffort":  "default",
+        "postProcessingModel":  "deepseek-v4.1-flash",
+        "postProcessingModelProvider":  "claude",
+        "postProcessingHarness":  "claude-code",
+        "postProcessingModelOverride":  false,
+        "postProcessingThinkingEffort":  "default",
+        "modelOverrides":  {
+
+                           },
+        "status":  "queued",
+        "workflowId":  "2",
+        "workflowName":  "Cosmos ABCI Panic Halt Review",
+        "workflowDepths":  [
+                               0,
+                               1
+                           ],
+        "postScriptId":  "6",
+        "postScriptName":  "Is Malicious Actor in scope",
+        "postScripts":  [
+                            {
+                                "id":  "6",
+                                "name":  "Is Malicious Actor in scope",
+                                "primary":  true
+                            }
+                        ],
+        "postScriptNames":  [
+                                "Is Malicious Actor in scope"
+                            ],
+        "postScriptCount":  1,
+        "agentSkillIds":  [
+
+                          ],
+        "agentSkills":  [
+
+                        ],
+        "agentSkillNames":  [
+
+                            ],
+        "agentSkillCount":  0,
+        "findings":  0,
+        "rawCandidates":  0,
+        "canonicalFindings":  0,
+        "duplicateFindings":  0,
+        "unprocessedFindings":  0,
+        "exploitable":  0,
+        "progress":  null,
+        "progressLabel":  null,
+        "statusSummary":  {
+                              "canResume":  false,
+                              "totalAttempts":  0,
+                              "completedAttempts":  0,
+                              "runningAttempts":  0,
+                              "failedAttempts":  0,
+                              "currentFailedAttempts":  0,
+                              "stepAttempts":  0,
+                              "stepCompletedAttempts":  0,
+                              "stepRunningAttempts":  0,
+                              "stepFailedAttempts":  0,
+                              "expectedStepLineages":  0,
+                              "completedStepLineages":  0,
+                              "postAttempts":  0,
+                              "postCompletedAttempts":  0,
+                              "postRunningAttempts":  0,
+                              "postFailedAttempts":  0,
+                              "activeJobCount":  0,
+                              "activeJobs":  [
+
+                                             ],
+                              "emptyStepResults":  0,
+                              "recentEmptyResults":  [
+
+                                                     ],
+                              "latestError":  null,
+                              "recentErrors":  [
+
+                                               ],
+                              "progress":  null,
+                              "progressLabel":  null
+                          },
+        "scopes":  {
+                       "files":  [
+
+                                 ],
+                       "lines":  [
+
+                                 ]
+                   },
+        "reasoning":  null,
+        "jobLimit":  30,
+        "jobsStarted":  0,
+        "lastResumedAt":  null,
+        "severityRanker":  "Rank only findings with a concrete, externally reachable production trigger.\n\n- Critical: consensus or integrity corruption, network-wide persistent outage, or unauthorized asset creation, destruction, or theft.\n- High: realistic remote input causing a prolonged service outage, consensus safety/liveness failure, authentication bypass, or substantial asset impact.\n- Medium: bounded availability, authorization, or integrity impact with meaningful prerequisites or limited blast radius.\n- Low: defense-in-depth issues with a concrete but minor production impact.\n- Informational: hardening opportunities without demonstrated security impact.\n\nPrefer end-to-end evidence, reachable default or supplied configuration, and reproducible triggers. Demote theoretical, test-only, privileged-local, brute-force, race-dependent, non-default, and unverified findings. Rank likely false positives last.",
+        "extra":  {
+                      "bug_bounty_url":  "https://hackerone.com/cosmos"
+                  },
+        "insertedAt":  "2026-12-18T03:52:04.102Z",
+        "updatedAt":  "2026-12-18T03:52:04.102Z",
+        "age":  "now",
+        "resourceNotice":  null
+    },
+    {
+        "id":  "2",
+        "repoFull":  "cometbft/cometbft",
+        "repoKind":  "remote",
+        "repoDisplay":  "cometbft/cometbft",
+        "commitSha":  "2cfd40ed9e4ae54dc159481ee3fb7dd8220aba77",
+        "commitShort":  "2cfd40e",
+        "repoScope":  "consensus, state, proxy, abci, mempool, p2p",
+        "dependencies":  [
+
+                         ],
+        "configuration":  {
+                              "max_files":  5000,
+                              "include_tests":  false,
+                              "agent_skill_ids":  [
+
+                                                  ],
+                              "post_script_ids":  [
+                                                      "6"
+                                                  ],
+                              "post_processing_thinking_effort":  "default"
+                          },
+        "model":  "deepseek-v4.1-flash",
+        "modelProvider":  "claude",
+        "harness":  "claude-code",
+        "thinkingEffort":  "default",
+        "postProcessingModel":  "deepseek-v4.1-flash",
+        "postProcessingModelProvider":  "claude",
+        "postProcessingHarness":  "claude-code",
+        "postProcessingModelOverride":  false,
+        "postProcessingThinkingEffort":  "default",
+        "modelOverrides":  {
+
+                           },
+        "status":  "queued",
+        "workflowId":  "2",
+        "workflowName":  "Cosmos ABCI Panic Halt Review",
+        "workflowDepths":  [
+                               0,
+                               1
+                           ],
+        "postScriptId":  "6",
+        "postScriptName":  "Is Malicious Actor in scope",
+        "postScripts":  [
+                            {
+                                "id":  "6",
+                                "name":  "Is Malicious Actor in scope",
+                                "primary":  true
+                            }
+                        ],
+        "postScriptNames":  [
+                                "Is Malicious Actor in scope"
+                            ],
+        "postScriptCount":  1,
+        "agentSkillIds":  [
+
+                          ],
+        "agentSkills":  [
+
+                        ],
+        "agentSkillNames":  [
+
+                            ],
+        "agentSkillCount":  0,
+        "findings":  0,
+        "rawCandidates":  0,
+        "canonicalFindings":  0,
+        "duplicateFindings":  0,
+        "unprocessedFindings":  0,
+        "exploitable":  0,
+        "progress":  null,
+        "progressLabel":  null,
+        "statusSummary":  {
+                              "canResume":  false,
+                              "totalAttempts":  0,
+                              "completedAttempts":  0,
+                              "runningAttempts":  0,
+                              "failedAttempts":  0,
+                              "currentFailedAttempts":  0,
+                              "stepAttempts":  0,
+                              "stepCompletedAttempts":  0,
+                              "stepRunningAttempts":  0,
+                              "stepFailedAttempts":  0,
+                              "expectedStepLineages":  0,
+                              "completedStepLineages":  0,
+                              "postAttempts":  0,
+                              "postCompletedAttempts":  0,
+                              "postRunningAttempts":  0,
+                              "postFailedAttempts":  0,
+                              "activeJobCount":  0,
+                              "activeJobs":  [
+
+                                             ],
+                              "emptyStepResults":  0,
+                              "recentEmptyResults":  [
+
+                                                     ],
+                              "latestError":  null,
+                              "recentErrors":  [
+
+                                               ],
+                              "progress":  null,
+                              "progressLabel":  null
+                          },
+        "scopes":  {
+                       "files":  [
+
+                                 ],
+                       "lines":  [
+
+                                 ]
+                   },
+        "reasoning":  null,
+        "jobLimit":  30,
+        "jobsStarted":  0,
+        "lastResumedAt":  null,
+        "severityRanker":  "Rank only findings with a concrete, externally reachable production trigger.\n\n- Critical: consensus or integrity corruption, network-wide persistent outage, or unauthorized asset creation, destruction, or theft.\n- High: realistic remote input causing a prolonged service outage, consensus safety/liveness failure, authentication bypass, or substantial asset impact.\n- Medium: bounded availability, authorization, or integrity impact with meaningful prerequisites or limited blast radius.\n- Low: defense-in-depth issues with a concrete but minor production impact.\n- Informational: hardening opportunities without demonstrated security impact.\n\nPrefer end-to-end evidence, reachable default or supplied configuration, and reproducible triggers. Demote theoretical, test-only, privileged-local, brute-force, race-dependent, non-default, and unverified findings. Rank likely false positives last.",
+        "extra":  {
+                      "bug_bounty_url":  "https://hackerone.com/cosmos"
+                  },
+        "insertedAt":  "2026-12-18T03:52:04.325Z",
+        "updatedAt":  "2026-12-18T03:52:04.325Z",
+        "age":  "now",
+        "resourceNotice":  null
+    },
+    {
+        "id":  "3",
+        "repoFull":  "cosmos/ibc-go",
+        "repoKind":  "remote",
+        "repoDisplay":  "cosmos/ibc-go",
+        "commitSha":  "f4282c1723b055e05521482ddbed7173727e92eb",
+        "commitShort":  "f4282c1",
+        "repoScope":  "modules/core, modules/apps, modules/light-clients",
+        "dependencies":  [
+
+                         ],
+        "configuration":  {
+                              "max_files":  6000,
+                              "include_tests":  false,
+                              "agent_skill_ids":  [
+
+                                                  ],
+                              "post_script_ids":  [
+                                                      "6"
+                                                  ],
+                              "post_processing_thinking_effort":  "default"
+                          },
+        "model":  "deepseek-v4.1-flash",
+        "modelProvider":  "claude",
+        "harness":  "claude-code",
+        "thinkingEffort":  "default",
+        "postProcessingModel":  "deepseek-v4.1-flash",
+        "postProcessingModelProvider":  "claude",
+        "postProcessingHarness":  "claude-code",
+        "postProcessingModelOverride":  false,
+        "postProcessingThinkingEffort":  "default",
+        "modelOverrides":  {
+
+                           },
+        "status":  "queued",
+        "workflowId":  "2",
+        "workflowName":  "Cosmos ABCI Panic Halt Review",
+        "workflowDepths":  [
+                               0,
+                               1
+                           ],
+        "postScriptId":  "6",
+        "postScriptName":  "Is Malicious Actor in scope",
+        "postScripts":  [
+                            {
+                                "id":  "6",
+                                "name":  "Is Malicious Actor in scope",
+                                "primary":  true
+                            }
+                        ],
+        "postScriptNames":  [
+                                "Is Malicious Actor in scope"
+                            ],
+        "postScriptCount":  1,
+        "agentSkillIds":  [
+
+                          ],
+        "agentSkills":  [
+
+                        ],
+        "agentSkillNames":  [
+
+                            ],
+        "agentSkillCount":  0,
+        "findings":  0,
+        "rawCandidates":  0,
+        "canonicalFindings":  0,
+        "duplicateFindings":  0,
+        "unprocessedFindings":  0,
+        "exploitable":  0,
+        "progress":  null,
+        "progressLabel":  null,
+        "statusSummary":  {
+                              "canResume":  false,
+                              "totalAttempts":  0,
+                              "completedAttempts":  0,
+                              "runningAttempts":  0,
+                              "failedAttempts":  0,
+                              "currentFailedAttempts":  0,
+                              "stepAttempts":  0,
+                              "stepCompletedAttempts":  0,
+                              "stepRunningAttempts":  0,
+                              "stepFailedAttempts":  0,
+                              "expectedStepLineages":  0,
+                              "completedStepLineages":  0,
+                              "postAttempts":  0,
+                              "postCompletedAttempts":  0,
+                              "postRunningAttempts":  0,
+                              "postFailedAttempts":  0,
+                              "activeJobCount":  0,
+                              "activeJobs":  [
+
+                                             ],
+                              "emptyStepResults":  0,
+                              "recentEmptyResults":  [
+
+                                                     ],
+                              "latestError":  null,
+                              "recentErrors":  [
+
+                                               ],
+                              "progress":  null,
+                              "progressLabel":  null
+                          },
+        "scopes":  {
+                       "files":  [
+
+                                 ],
+                       "lines":  [
+
+                                 ]
+                   },
+        "reasoning":  null,
+        "jobLimit":  30,
+        "jobsStarted":  0,
+        "lastResumedAt":  null,
+        "severityRanker":  "Rank only findings with a concrete, externally reachable production trigger.\n\n- Critical: consensus or integrity corruption, network-wide persistent outage, or unauthorized asset creation, destruction, or theft.\n- High: realistic remote input causing a prolonged service outage, consensus safety/liveness failure, authentication bypass, or substantial asset impact.\n- Medium: bounded availability, authorization, or integrity impact with meaningful prerequisites or limited blast radius.\n- Low: defense-in-depth issues with a concrete but minor production impact.\n- Informational: hardening opportunities without demonstrated security impact.\n\nPrefer end-to-end evidence, reachable default or supplied configuration, and reproducible triggers. Demote theoretical, test-only, privileged-local, brute-force, race-dependent, non-default, and unverified findings. Rank likely false positives last.",
+        "extra":  {
+                      "bug_bounty_url":  "https://hackerone.com/cosmos"
+                  },
+        "insertedAt":  "2026-12-18T03:52:04.431Z",
+        "updatedAt":  "2026-12-18T03:52:04.431Z",
+        "age":  "now",
+        "resourceNotice":  null
+    }
+]

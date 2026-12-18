@@ -1199,6 +1199,10 @@ def _checkout_scan_repo_to_cache(
             repo_dir, checked_out = snapshot_local_repo(repo_full, str(cache_base), os.getenv("LOCAL_REPOS_PATH"))
         else:
             repo_dir, checked_out = checkout_repo(repo_full, commit_sha, str(cache_base), github_token)
+        # Engine-side provisioning files (for example harness home dotfiles) are
+        # dropped into the cache before the ready marker is written so every
+        # clone of this cache entry inherits them.
+        _seed_checkout_cache_files(repo_dir)
         _write_ready_cache_checkout(cache_base, repo_dir, checked_out, kind=kind)
         return repo_dir, checked_out
     except OSError as exc:
@@ -1224,6 +1228,37 @@ def _checkout_scan_repo_to_cache(
             scan_id=scan_id,
             allow_fallback=False,
         )
+
+
+def _seed_checkout_cache_files(repo_dir: str) -> None:
+    """Copy operator-provided seed files into a fresh cache checkout.
+
+    Some harness CLIs misreport a missing credential when they cannot read a
+    pre-seeded home directory. Setting ``ENGINE_CHECKOUT_SEED_DIR`` lets the
+    operator place such files (for example ``.claude.json``) in one directory
+    so that every job workspace receives them regardless of how the workspace
+    is materialized.
+    """
+
+    seed_dir = os.getenv("ENGINE_CHECKOUT_SEED_DIR")
+    if not seed_dir:
+        return
+    source = Path(seed_dir)
+    if not source.is_dir():
+        LOGGER.warning("ENGINE_CHECKOUT_SEED_DIR %s is not a directory; skipping seed copy", source)
+        return
+    target = Path(repo_dir)
+    for entry in source.rglob("*"):
+        relative = entry.relative_to(source)
+        destination = target / relative
+        try:
+            if entry.is_dir():
+                destination.mkdir(parents=True, exist_ok=True)
+                continue
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(entry, destination, follow_symlinks=False)
+        except OSError as exc:
+            LOGGER.warning("could not seed %s into workspace cache: %s", relative, exc)
 
 
 def _fallback_checkout_cache_dir(cache_dir: Path) -> Path | None:
