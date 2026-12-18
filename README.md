@@ -144,3 +144,30 @@ Please report security vulnerabilities privately by following [SECURITY.md](SECU
 ## License
 
 open·kritt is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+
+## Kali Linux / Linux setup
+
+OpenKritt is Linux-native. On Kali Linux, install Docker Engine with the Compose plugin, Node.js 20 or newer, and Git; Docker Desktop is not required.
+
+```bash
+sudo apt update
+sudo apt install -y docker.io docker-compose-plugin git nodejs npm
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+# Sign out and back in so the docker group membership takes effect.
+```
+
+Clone and configure the repository:
+
+```bash
+git clone https://github.com/richywisdom3-debug/open-kritt-hackerone.git
+cd open-kritt-hackerone
+cp .env.example .env
+# Fill ANTHROPIC_API_KEY in .env for the FreePi-compatible endpoint.
+docker compose config -q
+./kritt start
+```
+
+The default FreePi-compatible settings are already included in `.env.example` (`ANTHROPIC_BASE_URL=https://inference.freepi.ai` and `deepseek-v4.1-flash` model aliases). The stack binds to `127.0.0.1` by default. Open `http://127.0.0.1:5173`.
+
+If you need to run the commands without adding your user to the Docker group, prefix them with `sudo` only for Docker commands. Do not commit `.env`.
