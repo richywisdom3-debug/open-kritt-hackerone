@@ -171,3 +171,58 @@ docker compose config -q
 The default FreePi-compatible settings are already included in `.env.example` (`ANTHROPIC_BASE_URL=https://inference.freepi.ai` and `deepseek-v4.1-flash` model aliases). The stack binds to `127.0.0.1` by default. Open `http://127.0.0.1:5173`.
 
 If you need to run the commands without adding your user to the Docker group, prefix them with `sudo` only for Docker commands. Do not commit `.env`.
+
+## How to use the HackerOne Cosmos searches
+
+This repository contains the public **HackerOne Cosmos** bug bounty program information and three OpenKritt research targets. The published copy is available at **https://github.com/richywisdom3-debug/open-kritt-hackerone**:
+
+- [Cosmos — HackerOne Bug Bounty Program](https://hackerone.com/cosmos)
+- [Cosmos SDK](https://github.com/cosmos/cosmos-sdk)
+- [CometBFT](https://github.com/cometbft/cometbft)
+- [ibc-go](https://github.com/cosmos/ibc-go)
+
+### Start OpenKritt
+
+After `./kritt start` is running, open:
+
+- Web UI: **http://127.0.0.1:5173**
+- Backend health: **http://127.0.0.1:3002/api/health**
+- Headless CLI:
+
+```bash
+./kritt-headless health
+./kritt-headless scan list all
+```
+
+### Run or inspect the three searches
+
+The repository records the three created searches in `.h1-created-scans.json`. Their OpenKritt scan IDs are:
+
+| Scan ID | Target | HackerOne program |
+|---:|---|---|
+| 1 | `cosmos/cosmos-sdk` | https://hackerone.com/cosmos |
+| 2 | `cometbft/cometbft` | https://hackerone.com/cosmos |
+| 3 | `cosmos/ibc-go` | https://hackerone.com/cosmos |
+
+To inspect a scan from the command line:
+
+```bash
+./kritt-headless scan list all
+./kritt-headless scan show 1
+./kritt-headless scan show 2
+./kritt-headless scan show 3
+```
+
+To create the same searches on a fresh database, use the OpenKritt web UI at `http://127.0.0.1:5173`:
+
+1. Open **Workflows** and select **Cosmos ABCI Panic Halt Review**.
+2. Create a scan for each repository in the table above.
+3. Set the post-script to **Is Malicious Actor in scope**.
+4. Set `extra.bug_bounty_url` to `https://hackerone.com/cosmos`.
+5. Use the model configured in `.env` (`deepseek-v4.1-flash` through the FreePi-compatible `https://inference.freepi.ai` endpoint).
+
+The prompt asks the workflow to find only production-reachable Cosmos ABCI panic paths that could halt a chain, then validates each candidate finding. A successful scan must return evidence tied to source-file paths, line numbers, attacker inputs, and the HackerOne program scope. Do not treat theoretical or test-only issues as valid findings.
+
+### Security and scope note
+
+Only test targets listed as eligible in the live [Cosmos HackerOne scope](https://hackerone.com/cosmos). The program currently lists Cosmos SDK, CometBFT, and ibc-go among its eligible source-code scopes. Do not upload your `.env`, API keys, private scan databases, or unrelated private source code when publishing this repository.
